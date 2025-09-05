@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bem-vindo ao Delivery App</title>
+    
+    <!-- 
+      MÁGICA DO REDIRECIONAMENTO:
+      Esta tag diz ao navegador para esperar 3 segundos e depois ir para a URL /login
+    -->
+    <meta http-equiv="refresh" content="3; url=/login">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Importando uma fonte com estilo similar ao do logo -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- 
+      Container principal que ocupa a tela inteira (h-screen),
+      usa flexbox para centralizar o conteúdo perfeitamente,
+      e tem o fundo vermelho (bg-red-800)
+    -->
+    <div class="h-screen flex items-center justify-center bg-red-800">
+        
+        <!-- 
+          O LOGO EM SVG:
+          Leve, escalável e embutido diretamente no HTML.
+        -->
+        <svg width="200" height="100" viewBox="0 0 200 100" xmlns="http://www.w3.org/2000/svg">
+            <text 
+                x="50%" 
+                y="50%" 
+                dominant-baseline="middle" 
+                text-anchor="middle" 
+                fill="white" 
+                font-size="50" 
+                font-family="'Playfair Display', serif" 
+                font-weight="700">
+                Ru.by.
+            </text>
+        </svg>
+
+    </div>
+</body>
+</html>

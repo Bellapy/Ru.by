@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Delivery App</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Poppins', sans-serif; }
+  </style>
+</head>
+<!-- Em telas grandes (lg), o fundo fica cinza claro -->
+<body class="bg-white text-gray-800 lg:bg-gray-50">
+  <!-- 
+    O container tem largura máxima 'md' no celular.
+    Em telas grandes (lg), ele fica mais largo ('max-w-6xl'),
+    ganha margem vertical, cantos arredondados e sombra.
+  -->
+  <div class="max-w-md mx-auto lg:max-w-6xl lg:my-12 lg:rounded-xl lg:shadow-lg lg:bg-white">
+    <%= yield %>
+  </div>
+</body>
+</html>

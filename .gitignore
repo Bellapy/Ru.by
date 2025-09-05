@@ -1,0 +1,38 @@
+# .gitignore for a Ruby/Sinatra project
+
+# Dependency management (Bundler)
+# É como o "node_modules" do Ruby. Nunca comite as gems.
+# Elas são recriadas ao rodar `bundle install`.
+/vendor/bundle
+/.bundle/
+
+# Ruby / Framework specific
+# Arquivos temporários, de cache e outros conteúdos gerados.
+/tmp/
+/log/*.log
+!/log/.keep
+*.gem
+.byebug_history
+/coverage/
+
+# Environment variables
+# A PARTE MAIS IMPORTANTE! Contém senhas, chaves de API, etc.
+# NUNCA comite este arquivo. Crie um .env.example para mostrar a estrutura.
+.env
+.env*.local
+.env.*
+
+# System files
+# Ignore arquivos específicos do sistema operacional.
+.DS_Store
+._*
+Thumbs.db
+ehthumbs.db
+*~
+*.swp
+
+# Editor/IDE configuration
+# Ignore configurações específicas do seu ambiente de desenvolvimento local.
+.vscode/
+*.sublime-workspace
+*.sublime-project

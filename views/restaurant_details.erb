@@ -1,0 +1,67 @@
+<%
+  @popular_foods = @foods_from_restaurant.first(3)
+  @lanches = @foods_from_restaurant.select { |f| f['name'].downcase.include?('xis') || f['name'].downcase.include?('costela') }
+  @porcoes = @foods_from_restaurant.select { |f| f['name'].downcase.include?('picanha') }
+%>
+<div>
+  <header class="h-40 bg-red-900 relative flex justify-center">
+    <a href="/home" class="absolute top-6 left-6 bg-white/90 w-10 h-10 rounded-full flex items-center justify-center shadow-md">
+      <svg class="w-6 h-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18" /></svg>
+    </a>
+    <img src="<%= @restaurant['image'] %>" 
+         alt="Logo de <%= @restaurant['name'] %>" 
+         class="w-24 h-24 rounded-full border-4 border-white shadow-lg absolute -bottom-12 bg-gray-100"
+         onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'24\' height=\'24\' viewBox=\'0 0 24 24\' fill=\'none\' stroke=\'%239ca3af\' stroke-width=\'2\' stroke-linecap=\'round\' stroke-linejoin=\'round\'%3E%3Cpath d=\'M16 2a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z\'/%3E%3Cpath d=\'M12 6v12\'/%3E%3Cpath d=\'M12 6v12\'/%3E%3Cpath d=\'M15 6v12\'/%3E%3C/svg%3E';">
+  </header>
+
+  <main class="bg-white rounded-t-3xl pt-16 px-4 lg:px-8">
+    <section class="text-center">
+      <h1 class="text-2xl font-bold"><%= @restaurant['name'] %></h1>
+      <p class="text-sm text-gray-500 mt-2">0.5 km • Min R$ 12,00</p>
+      <hr class="my-4 border-gray-100">
+      <p class="text-sm text-gray-500">⭐ <%= @restaurant['rating'] %> (45 avaliações)</p>
+      <hr class="my-4 border-gray-100">
+      <p class="text-sm text-gray-500">Padrão • 40 - 60 min</p>
+    </section>
+
+    <section class="mt-8">
+      <h2 class="text-lg font-semibold mb-4">Populares</h2>
+      <div class="flex gap-4 overflow-x-auto pb-4 lg:grid lg:grid-cols-3 lg:overflow-visible">
+        <% @popular_foods.each do |food| %>
+          <a href="/foods/<%= food['id'] %>" class="flex-shrink-0 w-40 lg:w-full">
+            <img class="w-full h-24 object-cover rounded-xl shadow-md bg-gray-100" 
+                 src="<%= food['image'] %>" 
+                 alt="<%= food['name'] %>"
+                 onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'24\' height=\'24\' viewBox=\'0 0 24 24\' fill=\'none\' stroke=\'%239ca3af\' stroke-width=\'2\' stroke-linecap=\'round\' stroke-linejoin=\'round\'%3E%3Cpath d=\'M16 2a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z\'/%3E%3Cpath d=\'M12 6v12\'/%3E%3Cpath d=\'M12 6v12\'/%3E%3Cpath d=\'M15 6v12\'/%3E%3C/svg%3E';">
+            <div class="mt-2">
+              <span class="text-sm font-semibold block">R$ <%= format_price(food['price']) %></span>
+              <span class="text-xs text-gray-500"><%= food['name'] %></span>
+            </div>
+          </a>
+        <% end %>
+      </div>
+    </section>
+
+    <div class="text-center my-6 border-b border-gray-100 pb-2">
+      <svg class="w-6 h-6 text-gray-400 inline-block" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" /></svg>
+    </div>
+
+    <section class="pb-8">
+      <% unless @lanches.empty? %>
+        <h3 class="text-lg font-semibold mb-4">Lanches e Alaminutas</h3>
+        <% @lanches.each do |food| %>
+          <a href="/foods/<%= food['id'] %>" class="flex justify-between items-center py-4 border-b border-gray-100">
+            <div>
+              <h4 class="font-semibold"><%= food['name'] %></h4>
+              <p class="text-sm text-gray-500">R$ <%= format_price(food['price']) %></p>
+            </div>
+            <img src="<%= food['image'] %>" 
+                 alt="<%= food['name'] %>" 
+                 class="w-20 h-20 object-cover rounded-xl ml-4 bg-gray-100"
+                 onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'24\' height=\'24\' viewBox=\'0 0 24 24\' fill=\'none\' stroke=\'%239ca3af\' stroke-width=\'2\' stroke-linecap=\'round\' stroke-linejoin=\'round\'%3E%3Cpath d=\'M16 2a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z\'/%3E%3Cpath d=\'M12 6v12\'/%3E%3Cpath d=\'M12 6v12\'/%3E%3Cpath d=\'M15 6v12\'/%3E%3C/svg%3E';">
+          </a>
+        <% end %>
+      <% end %>
+    </section>
+  </main>
+</div>
